@@ -27,11 +27,13 @@ legend{font-weight:600;padding:0 6px;max-width:100%}.note{color:var(--mut);font-
 .sc label:has(input:checked){background:var(--acc);color:#fff;border-color:var(--acc)}
 .sc label:has(input:focus-visible),.opt:has(input:focus-visible){outline:3px solid #7aa2d6}
 .ends{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mut);margin-top:6px;gap:8px}
+input.num.wide{width:min(100%,340px)}
 input.num,input.oth{font:inherit;padding:9px 10px;border:1px solid #b9c0ca;border-radius:4px;width:170px;max-width:100%}
 input.oth{display:none;margin:4px 0 4px 38px;width:calc(100% - 38px)}
-.ctw{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}.rt{flex:1;min-width:210px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:6px}
+.ctw{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}.rt{flex:1;min-width:150px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:6px}
 .sqs{display:grid;grid-template-columns:repeat(10,15px);gap:3px;justify-content:center;margin-top:8px}
 .sq{width:15px;height:15px;background:var(--sq);border-radius:2px;display:block}
+@media(max-width:520px){.sqs{grid-template-columns:repeat(10,11px);gap:2px}.sq{width:11px;height:11px}.rt{padding:6px}.rt b{font-size:.92rem}}
 table.tb{width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0}
 .tb th,.tb td{border:1px solid var(--line);padding:6px 8px;text-align:center}.tb td:first-child{text-align:left}.tb tr.hl td{background:#fff3cd;font-weight:600}
 .dcards{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0}.dcards div{flex:1;min-width:270px;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.95rem}
@@ -85,8 +87,8 @@ const PAGES=[
 {t:'ส่วนที่ C: รายได้ ความผันผวน และเกราะป้องกันทางการเงิน',items:[
  R('C1','สถานะการทำงานและอาชีพหลัก',['ข้าราชการ / พนักงานรัฐวิสาหกิจ / พนักงานราชการ (แรงงานในระบบ)','พนักงานบริษัทเอกชน/ลูกจ้างประจำ (สิทธิประกันสังคม ม.33) (แรงงานในระบบ)','ผู้ขับขี่รับส่งผู้โดยสาร/อาหาร ผ่านแอปพลิเคชัน (Rider/Grab/LINE Man ฯลฯ) (นอกระบบ)','ผู้ขับขี่รถจักรยานยนต์รับจ้างสาธารณะ (วินมอเตอร์ไซค์) (นอกระบบ)','ค้าขายอิสระ / หาบเร่แผงลอย / เจ้าของธุรกิจขนาดเล็กไม่มีลูกจ้าง (นอกระบบ)','รับจ้างทั่วไปรายวัน / ฟรีแลนซ์ / ช่างฝีมืออิสระ (นอกระบบ)','เกษตรกร / ประมง / รับจ้างภาคเกษตร (นอกระบบ)','อื่นๆ (โปรดระบุ)*']),
  R('C2','รายได้ส่วนบุคคลสุทธิเฉลี่ยต่อเดือน',['น้อยกว่า 10,000 บาท','10,000–14,999 บาท','15,000–19,999 บาท','20,000–29,999 บาท','30,000–39,999 บาท','40,000–59,999 บาท','60,000–99,999 บาท','มากกว่าหรือเท่ากับ 100,000 บาท','ไม่ประสงค์ตอบ']),
- N('C3','ความผันผวนของรายได้ใน 12 เดือนที่ผ่านมา: รายได้ในเดือนที่ได้ต่ำที่สุดประมาณ','บาท',{min:0,d:12000}),
- N('C4','ความผันผวนของรายได้ใน 12 เดือนที่ผ่านมา: รายได้ในเดือนที่ได้สูงที่สุดประมาณ','บาท',{min:0,d:25000}),
+ N('C3','ความผันผวนของรายได้ใน 12 เดือนที่ผ่านมา: รายได้ในเดือนที่ได้ต่ำที่สุดประมาณ','บาท',{min:0,d:12000,free:1}),
+ N('C4','ความผันผวนของรายได้ใน 12 เดือนที่ผ่านมา: รายได้ในเดือนที่ได้สูงที่สุดประมาณ','บาท',{min:0,d:25000,free:1}),
  I('<p><b>C5 – C8</b> การประเมินเสถียรภาพรายได้ (1 = ไม่เห็นด้วยอย่างยิ่ง ถึง 5 = เห็นด้วยอย่างยิ่ง)</p>'),
  SL('C5','รายได้ในแต่ละเดือนของฉันมีความแน่นอน',1,5,{ends:AG}),
  SL('C6','หากฉันไม่สามารถทำงานได้ 1 เดือน รายได้ของฉันจะลดลงอย่างมาก',1,5,{ends:AG}),
@@ -99,15 +101,15 @@ const PAGES=[
  R('C13','ภาระหนี้สินที่ต้องผ่อนชำระต่อเดือน',['ไม่มีหนี้สิน','น้อยกว่า 20% ของรายได้','20–40% ของรายได้','มากกว่า 40% ของรายได้']),
  R('C14','เกราะป้องกันทางสังคมการเงิน (Financial Safety Net): มีบุคคลอื่นในครัวเรือนที่มีรายได้ประจำช่วยรองรับค่าใช้จ่ายหรือไม่',['มี','มีบ้างแต่ไม่แน่นอน','ไม่มีเลย (เป็นเสาหลักคนเดียว)']),
  SL('C15','ในภาวะปกติในปัจจุบัน ท่านมีความกังวลเกี่ยวกับสถานะทางการเงินของตนเองมากน้อยเพียงใด',1,7,{ends:['ไม่กังวลเลย','กังวลอย่างมาก']})]},
-{t:'ส่วนที่ D: การวัดคุณลักษณะความระมัดระวังทางการเงิน',items:[
+{t:'ส่วนที่ D: การวัดคุณลักษณะความระมัดระวังทางการเงิน',shufK:'D',items:[
  I('<p>ในแต่ละข้อจะมี 2 ทางเลือก โดยทั้งสองทางเลือกให้เงินตอบแทน "เฉลี่ย" เท่ากัน แต่มีรูปแบบความไม่แน่นอนต่างกัน โปรดเลือกทางเลือกที่ท่านพึงพอใจ (เป็นจำนวนเงินสมมติ ท่านจะไม่ได้รับเงินจริง)</p>'),
  D('D1',[14000,[24000,16000]],[20000,[18000,10000]]),D('D2',[20000,[16000,8000]],[12000,[24000,16000]]),D('D3',[14000,[26000,14000]],[20000,[20000,8000]])]},
-{t:'ส่วนที่ E: การรู้เท่าทันความเสี่ยงและความเข้าใจข้อมูลเชิงภาพ',items:[
+{t:'ส่วนที่ E: การรู้เท่าทันความเสี่ยงและความเข้าใจข้อมูลเชิงภาพ',shufK:'R',items:[
  I('<p>ในการเลือกทางเลือกถัดไป ความเสี่ยงจะแสดงเป็น "จำนวนผู้เสียชีวิตต่อผู้ใช้รถจักรยานยนต์ 100,000 คน ในเวลา 1 ปี" โดยสี่เหลี่ยมสีส้มแต่ละช่องแทนผู้เสียชีวิต 1 คน</p><p style="text-align:center"><b>ตัวอย่าง: 55 คนต่อผู้ใช้ 100,000 คนต่อปี</b></p>'+sqs(55)+'<p>ภาพนี้แสดงความเสี่ยงการเสียชีวิต 55 คนต่อผู้ใช้ 100,000 คนต่อปี หากมีผู้ใช้เส้นทางนี้ 100,000 คนในหนึ่งปี คาดว่าจะมีผู้เสียชีวิตจากอุบัติเหตุ 55 คน ส่วนอีก 99,945 คนไม่เสียชีวิต (ภาพไม่ได้แสดงผู้ที่ไม่เสียชีวิตเพราะมีจำนวนมากเกินกว่าจะแสดงได้) กรุณาศึกษาภาพก่อนตอบคำถาม</p>'),
  R('E1','เส้นทาง A มีความเสี่ยง 4 ต่อ 100,000 และเส้นทาง B มีความเสี่ยง 8 ต่อ 100,000 เส้นทางใดปลอดภัยกว่า',['เส้นทาง A','เส้นทาง B','เท่ากัน','ไม่แน่ใจ']),
  R('E2','หากความเสี่ยงลดลงจาก 10 ต่อ 100,000 เหลือ 5 ต่อ 100,000 ความเสี่ยงลดลงเท่าใด',['ลดลง 5 ต่อ 100,000','ลดลง 10 ต่อ 100,000','ไม่เปลี่ยนแปลง','ไม่ทราบ']),
  R('E3','ความเสี่ยงระดับ 20 ต่อ 100,000 มากเป็นกี่เท่าของความเสี่ยงระดับ 5 ต่อ 100,000',['2 เท่า','4 เท่า','15 เท่า','ไม่ทราบ'])]},
-{t:'ส่วนที่ F: ตัวแปรแฝงเชิงพฤติกรรมและจิตวิทยา',items:[
+{t:'ส่วนที่ F: ตัวแปรแฝงเชิงพฤติกรรมและจิตวิทยา',shufK:'S',items:[
  I('<p>โปรดระบุระดับความเห็นด้วยของท่านต่อข้อความต่อไปนี้ (1 = ไม่เห็นด้วยอย่างยิ่ง | 2 = ไม่เห็นด้วย | 3 = ปานกลาง/ไม่แน่ใจ | 4 = เห็นด้วย | 5 = เห็นด้วยอย่างยิ่ง)</p>'),
  SL('F1','เส้นทางที่ฉันใช้ประจำมีความเสี่ยงสูงที่จะเกิดอุบัติเหตุรุนแรง',1,5,{ends:AG}),
  SL('F2','ฉันกังวลว่าอาจประสบอุบัติเหตุเสียชีวิต/พิการในอีก 1 ปีข้างหน้า',1,5,{ends:AG}),
@@ -117,7 +119,7 @@ const PAGES=[
  SL('F6','แม้จะอันตราย แต่ฉันชินชากับความเสี่ยงจนไม่ได้รู้สึกกลัวเหมือนก่อน',1,5,{ends:AG}),
  SL('F7','การประหยัดเงินในชีวิตประจำวันสำคัญเร่งด่วนกว่าการจ่ายซื้อความปลอดภัย',1,5,{ends:AG}),
  SL('F8','หากต้องเลือกระหว่างรายได้เพิ่มกับความเสี่ยง จำเป็นต้องเลือกรายได้ก่อน',1,5,{ends:AG})]},
-{t:'ส่วนที่ G: การทดลองเลือกจำลอง Block 1 สถานการณ์ปกติ',shuf:1,items:[
+{t:'ส่วนที่ G: การทดลองเลือกจำลอง Block 1 สถานการณ์ปกติ',shufK:'CT',items:[
  I('<p><b>ข้อความเตือนสติ:</b> เมื่อตอบคำถามสมมติ ขอให้ท่านนึกถึงรายได้ ค่าใช้จ่าย หนี้ ภาระครอบครัวและเงินออมจริงของท่าน เงินที่เลือกจ่ายในคำถามต่อไปนี้ให้ถือว่าเป็นเงินที่หายไปจากงบประมาณของท่านจริงและไม่สามารถนำไปใช้เรื่องอื่นได้</p><p><b>บริบทสมมติ:</b> สมมติว่าท่านต้องเดินทางไปยังจุดหมายเดิมด้วยรถจักรยานยนต์ประจำตลอด 1 ปี มีเส้นทางให้เลือก 2 เส้นทาง (ต่างกันที่ค่าใช้จ่ายเพิ่ม/เดือน เวลาเดินทางเพิ่ม/เที่ยว และระดับความเสี่ยงเสียชีวิต) หรือท่านสามารถเลือกไม่ใช้ทั้งสองเส้นทางได้</p>'),
  CT('G1',[500,10,18],[0,5,40]),CT('G2',[900,0,28],[500,15,40]),CT('G3',[0,0,55],[100,15,18]),CT('G4',[500,15,55],[100,0,18]),CT('G5',[500,10,55],[900,5,28]),CT('G6',[250,0,18],[0,15,55])]},
 {t:'ส่วนที่ H: การจำลองความไม่แน่นอนของรายได้',items:[
@@ -128,7 +130,7 @@ const PAGES=[
  R('H_MC1','ในสถานการณ์นี้ รายได้เฉลี่ยของท่านเปลี่ยนแปลงหรือไม่',['เพิ่มขึ้น','ลดลง','ไม่เปลี่ยนแปลง','ไม่แน่ใจ'],{l:'H-MC1'}),
  R('H_MC2','ความไม่แน่นอนของรายได้เปลี่ยนแปลงอย่างไร',['เพิ่มขึ้น','ลดลง','เท่าเดิม','ไม่แน่ใจ'],{l:'H-MC2'}),
  SL('H_MC3','ในสถานการณ์ที่มีความไม่แน่นอนของรายได้นี้ ท่านมีความกังวลเรื่องการเงินมากน้อยเพียงใด',1,7,{l:'H-MC3',ends:['ไม่กังวลเลย','กังวลอย่างมาก']})]},
-{t:'ส่วนที่ I: การทดลองเลือกจำลอง Block 2 ภายใต้ความไม่แน่นอนของรายได้',shuf:1,items:[
+{t:'ส่วนที่ I: การทดลองเลือกจำลอง Block 2 ภายใต้ความไม่แน่นอนของรายได้',shufK:'CT',items:[
  I('<p>ให้ท่านเลือกเส้นทางเดินทางอีกครั้ง โดยขอให้คำนึงถึงภาวะความไม่แน่นอนของรายได้ (±20%) ข้างต้นตลอดการตอบชุดคำถามนี้ ทั้งนี้บางข้ออาจคล้ายกับชุดก่อนหน้า ขอให้ท่านพิจารณาตัดสินใจใหม่ภายใต้สถานการณ์รายได้ที่ไม่แน่นอน</p>'),
  CT('I1',[0,0,55],[100,15,18]),CT('I2',[250,0,18],[0,15,55]),CT('I3',[500,10,18],[0,5,40]),CT('I4',[500,10,55],[900,5,28]),CT('I5',[500,15,55],[100,0,18]),CT('I6',[900,0,28],[500,15,40]),
  SL('I_POST1','ความไม่แน่นอนของรายได้ที่สมมติขึ้น มีผลต่อการตัดสินใจเลือกเส้นทางในชุดนี้มากน้อยเพียงใด',1,5,{l:'I-POST1',ends:['ไม่มีผลเลย','มีผลมาก']}),
@@ -152,17 +154,19 @@ const CTO=['เลือกเส้นทาง A','เลือกเส้น
 const opts=it=>it.k==='CT'?CTO:it.k==='D'?DO:it.o;
 const COLS=[];Object.values(ITEMS).forEach(it=>{COLS.push(it.id);if(it.o&&it.o.some(x=>x.endsWith('*')))COLS.push(it.id+'_other');});
 // ===== สถานะ =====
-const KEY='wtp_survey_v1',app=document.getElementById('app'),P=new URLSearchParams(location.search);
+const KEY='wtp_survey_v2',app=document.getElementById('app'),P=new URLSearchParams(location.search);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 let S;try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!S||!S.sid||S.page>=PAGES.length){S={sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),ref:'',page:0,ans:{},order:{}};
- PAGES.forEach((pg,i)=>{if(pg.shuf)S.order[i]=shuffle(pg.items.filter(x=>x.k==='CT').map(x=>x.id));});}
+ PAGES.forEach((pg,i)=>{if(pg.shufK)S.order[i]=shuffle(pg.items.filter(x=>x.k===pg.shufK).map(x=>x.id));});}
 if(P.get('ref'))S.ref=P.get('ref');
+if(/^[A-Za-z0-9_-]{1,20}$/.test(P.get('pid')||''))S.pid=P.get('pid');
+const FIXED=P.has('fixed');if(FIXED)PAGES.forEach((pg,i)=>{if(pg.shufK)S.order[i]=pg.items.filter(x=>x.k===pg.shufK).map(x=>x.id);});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
-if(P.has('ref')){P.delete('ref');save();history.replaceState(null,'',location.pathname+(P.toString()?'?'+P.toString():''));}
+if(P.has('ref')||P.has('pid')){P.delete('ref');P.delete('pid');save();history.replaceState(null,'',location.pathname+(P.toString()?'?'+P.toString():''));}
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=n=>n.toLocaleString('en-US'),lab=it=>it.l||it.id.replace('_','.');
-const pageItems=p=>{const pg=PAGES[p];if(!pg.shuf)return pg.items;let k=0;return pg.items.map(it=>it.k==='CT'?ITEMS[S.order[p][k++]]:it);};
+const pageItems=p=>{const pg=PAGES[p];if(!pg.shufK)return pg.items;let k=0;return pg.items.map(it=>it.k===pg.shufK?ITEMS[S.order[p][k++]]:it);};
 const vis=it=>!it.show||it.show(S.ans);
 const isOther=(it,v)=>it.o&&v!==undefined&&parseInt(v)>0&&(it.o[parseInt(v)-1]||'').endsWith('*');
 // ===== แสดงผล =====
@@ -170,23 +174,23 @@ function ctHTML(it){const c=(L,v)=>`<div class="rt"><b>เส้นทาง ${L
  return `<div class="ctw">${c('A',it.A)}${c('B',it.B)}</div><table class="tb"><tr><th>คุณลักษณะ (Attributes)</th><th>เส้นทาง A</th><th>เส้นทาง B</th><th>ทางเลือก C</th></tr>${r('ค่าใช้จ่ายเพิ่มขึ้น (บาท/เดือน)',fmt(it.A[0])+' บาท',fmt(it.B[0])+' บาท')}${r('เวลาเดินทางเพิ่มขึ้น (นาที/เที่ยว)',it.A[1]+' นาที',it.B[1]+' นาที')}${r('ความเสี่ยงเสียชีวิต (ต่อ 100,000 คน/ปี)',it.A[2]+' คน',it.B[2]+' คน')}</table>`;}
 function treeSVG(v,c){const f=n=>fmt(n)+' บาท';
  return `<svg viewBox="0 0 284 148" width="100%" role="img" aria-label="แผนภาพต้นไม้ตัดสินใจ"><g stroke="${c}" stroke-width="1.3" fill="none"><line x1="134" y1="31" x2="70" y2="58"/><line x1="150" y1="31" x2="198" y2="47"/><line x1="198" y1="71" x2="151" y2="112"/><line x1="212" y1="71" x2="235" y2="112"/></g><g fill="#fff" stroke="${c}" stroke-width="1.6"><circle cx="142" cy="20" r="15"/><circle cx="205" cy="59" r="14"/></g><g fill="#fff" stroke="#6b7685"><rect x="8" y="58" width="104" height="26" rx="4" stroke="${c}"/><rect x="112" y="112" width="78" height="26" rx="4"/><rect x="196" y="112" width="78" height="26" rx="4"/></g><g font-size="11.5" text-anchor="middle" fill="#1c2430"><text x="142" y="24" fill="${c}" font-weight="700">เริ่ม</text><text x="205" y="63" fill="${c}" font-weight="700">สุ่ม</text><text x="60" y="75" font-weight="700">ได้ ${f(v[0])}</text><text x="151" y="129">${f(v[1][0])}</text><text x="235" y="129">${f(v[1][1])}</text></g><g font-size="10" text-anchor="middle" fill="#5f6b7a"><text x="94" y="41">50%</text><text x="182" y="34">50%</text><text x="168" y="94">50%</text><text x="228" y="94">50%</text></g></svg>`;}
-function dHTML(it){const d=(L,v,c)=>`<div><b style="color:${c}">ทางเลือก ${L}</b>${treeSVG(v,c)}โอกาส 50% ได้รับเงิน ${fmt(v[0])} บาท<br>โอกาส 50% ได้รับการสุ่มจับฉลากระหว่าง ${fmt(v[1][0])} บาท หรือ ${fmt(v[1][1])} บาท (โอกาสเกิดอย่างละ 50%)</div>`;
- return `<p style="text-align:center;font-weight:600;margin:4px 0">${it.id}: ทั้งสองทางเลือกมีมูลค่าเฉลี่ยเท่ากัน</p><div class="dcards">${d('A',it.A,'#1e8a4c')}${d('B',it.B,'#c4601a')}</div>`;}
+function dHTML(it,pos){const d=(L,v,c)=>`<div><b style="color:${c}">ทางเลือก ${L}</b>${treeSVG(v,c)}โอกาส 50% ได้รับเงิน ${fmt(v[0])} บาท<br>โอกาส 50% ได้รับการสุ่มจับฉลากระหว่าง ${fmt(v[1][0])} บาท หรือ ${fmt(v[1][1])} บาท (โอกาสเกิดอย่างละ 50%)</div>`;
+ return `<p style="text-align:center;font-weight:600;margin:4px 0">${pos?'D'+pos:it.id}: ทั้งสองทางเลือกมีมูลค่าเฉลี่ยเท่ากัน</p><div class="dcards">${d('A',it.A,'#1e8a4c')}${d('B',it.B,'#c4601a')}</div>`;}
 function itemHTML(it,pos){
  if(it.k==='I')return `<div class="info">${it.f?it.f(S.ans):it.h}</div>`;
  const v=S.ans[it.id],id=it.id;let b='';
- const legend=it.k==='CT'?`Choice Task ${pos} (1 ช่อง = ผู้เสียชีวิต 1 คน จากผู้ใช้ 100,000 คน)`:`${lab(it)}. ${esc(it.q||'')}`;
+ const legend=it.k==='CT'?`Choice Task ${pos||it.id} (1 ช่อง = ผู้เสียชีวิต 1 คน จากผู้ใช้ 100,000 คน)`:pos?`${pos}. ${esc(it.q||'')}`:`${lab(it)}. ${esc(it.q||'')}`;
  if(it.note)b+=`<p class="note">${esc(it.note)}</p>`;
- if(it.k==='CT')b+=ctHTML(it);if(it.k==='D')b+=dHTML(it);
- if(it.k==='N')b+=`<input class="num" type="number" inputmode="decimal" data-id="${id}" ${it.min!==undefined?`min="${it.min}"`:''} ${it.max!==undefined?`max="${it.max}"`:''} value="${v===undefined?'':v}"> ${esc(it.u||'')}`;
+ if(it.k==='CT')b+=ctHTML(it);if(it.k==='D')b+=dHTML(it,pos);
+ if(it.k==='N'){b+=it.free?`<input class="num" type="text" inputmode="text" data-id="${id}" value="${esc(v===undefined||v==='ไม่ประสงค์ตอบ'?'':v)}"${v==='ไม่ประสงค์ตอบ'?' disabled':''}> ${esc(it.u||'')}<label class="opt"><input type="checkbox" class="na" data-id="${id}"${v==='ไม่ประสงค์ตอบ'?' checked':''}>ไม่ประสงค์ตอบ</label>`:`<input class="num" type="number" inputmode="decimal" data-id="${id}" ${it.min!==undefined?`min="${it.min}"`:''} ${it.max!==undefined?`max="${it.max}"`:''} value="${v===undefined?'':v}"> ${esc(it.u||'')}`;}
  else if(it.k==='S'){const n=it.max-it.min+1;b+=`<div class="sc" style="grid-template-columns:repeat(${n},1fr)">`+Array.from({length:n},(_,i)=>it.min+i).map(x=>`<label><input type="radio" name="${id}" data-id="${id}" value="${x}"${v===x?' checked':''}>${x}</label>`).join('')+'</div>'+
    (it.labs?`<div class="note" style="margin-top:6px">${it.labs.map((l,i)=>`${it.min+i} = ${l}`).join(' · ')}</div>`:`<div class="ends"><span>${it.min} = ${it.ends[0]}</span><span>${it.max} = ${it.ends[1]}</span></div>`);}
  else{b+=opts(it).map((o,i)=>`<label class="opt"><input type="radio" name="${id}" data-id="${id}" value="${i+1}"${parseInt(v)===i+1?' checked':''}>${esc(o.replace(/\*$/,''))}</label>`).join('');
   if(it.o&&it.o.some(x=>x.endsWith('*')))b+=`<input class="oth" data-oth="${id}" placeholder="${it.ph||'โปรดระบุ'}" value="${esc(S.ans[id+'_other']||'')}" style="display:${isOther(it,v)?'block':'none'}">`;}
  return `<fieldset class="q" data-fs="${id}"${vis(it)?'':' hidden'}><legend>${legend}</legend>${b}</fieldset>`;}
 function render(){
- const p=S.page,pg=PAGES[p],its=pageItems(p);let ct=0;const pct=Math.round(p/PAGES.length*100);
- app.innerHTML=`<div class="bar"><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="pc"><span>หน้า ${p+1} จาก ${PAGES.length}</span><span>ความคืบหน้า ${pct}%</span></div></div><div class="sec">${pg.t}</div><form id="f" onsubmit="return false">${its.map(it=>itemHTML(it,it.k==='CT'?++ct:0)).join('')}</form><p class="msg" id="msg"></p><div class="nav">${p>0?'<button class="sec2" id="bk">ย้อนกลับ</button>':'<span></span>'}<button id="nx">${p===PAGES.length-1?'ส่งแบบสอบถาม':'ถัดไป'}</button></div>${P.get('demo')?'<button class="demo" id="demo">Demo Fill</button>':''}`;
+ const p=S.page,pg=PAGES[p],its=pageItems(p);let ct=0;const sk=FIXED?null:pg.shufK,pct=Math.round(p/PAGES.length*100);
+ app.innerHTML=`<div class="bar"><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="pc"><span>หน้า ${p+1} จาก ${PAGES.length}</span><span>ความคืบหน้า ${pct}%</span></div></div><div class="sec">${pg.t}</div><form id="f" onsubmit="return false">${its.map(it=>itemHTML(it,sk&&it.k===sk?++ct:0)).join('')}</form><p class="msg" id="msg"></p><div class="nav">${p>0?'<button class="sec2" id="bk">ย้อนกลับ</button>':'<span></span>'}<button id="nx">${p===PAGES.length-1?'ส่งแบบสอบถาม':'ถัดไป'}</button></div>${P.get('demo')?'<button class="demo" id="demo">Demo Fill</button>':''}`;
  f.oninput=f.onchange=onIn;nx.onclick=next;if(window.bk)bk.onclick=()=>{S.page--;save();render();scrollTo(0,0);};
  if(window.demo)demo.onclick=demoFill;}
 function onIn(e){const t=e.target;if(t.dataset.oth){S.ans[t.dataset.oth+'_other']=t.value;save();return;}
@@ -194,12 +198,14 @@ function onIn(e){const t=e.target;if(t.dataset.oth){S.ans[t.dataset.oth+'_other'
  if(t.type==='radio'){const x=+t.value;S.ans[id]=it.k==='S'?x:`${x}. ${opts(it)[x-1].replace(/\*$/,'')}`;
   const o=f.querySelector(`[data-oth="${id}"]`);if(o){const on=isOther(it,S.ans[id]);o.style.display=on?'block':'none';if(!on)delete S.ans[id+'_other'];}}
  else if(t.type==='number'){if(t.value==='')delete S.ans[id];else S.ans[id]=+t.value;}
+ else if(t.type==='text'&&t.classList.contains('num')){const val=t.value.trim();if(val==='')delete S.ans[id];else{const n=Number(val.replace(/,/g,''));S.ans[id]=isNaN(n)?val:n;}}
+ else if(t.type==='checkbox'){const n=f.querySelector(`input.num[data-id="${id}"]`);if(t.checked){S.ans[id]='ไม่ประสงค์ตอบ';n.value='';n.disabled=true;}else{delete S.ans[id];n.disabled=false;}}
  t.closest('fieldset').classList.remove('err');applyVis();save();}
 function applyVis(){document.querySelectorAll('fieldset[data-fs]').forEach(fs=>{const it=ITEMS[fs.dataset.fs],ok=vis(it);fs.hidden=!ok;
- if(!ok){delete S.ans[it.id];delete S.ans[it.id+'_other'];fs.querySelectorAll('input').forEach(i=>{i.checked=false;if(i.type!=='radio')i.value='';});}});}
+ if(!ok){delete S.ans[it.id];delete S.ans[it.id+'_other'];fs.querySelectorAll('input').forEach(i=>{i.checked=false;i.disabled=false;if(i.type!=='radio'&&i.type!=='checkbox')i.value='';});}});}
 function missing(){const out=[];pageItems(S.page).forEach(it=>{if(it.k==='I'||!vis(it))return;const v=S.ans[it.id];
  if(v===undefined||v===''){out.push(it.id);return;}
- if(it.k==='N'&&((it.min!==undefined&&v<it.min)||(it.max!==undefined&&v>it.max)))out.push(it.id);
+ if(it.k==='N'&&typeof v==='number'&&((it.min!==undefined&&v<it.min)||(it.max!==undefined&&v>it.max)))out.push(it.id);
  if(isOther(it,v)&&!String(S.ans[it.id+'_other']||'').trim())out.push(it.id);});return out;}
 const isStop=(it,v)=>Array.isArray(it.stop)?it.stop.includes(parseInt(v)):it.stop(v);
 async function next(){const ms=missing();
@@ -213,7 +219,7 @@ async function next(){const ms=missing();
 const it0=o=>o.id==='CONSENT'?'ท่านเลือกไม่ยินยอมเข้าร่วมการวิจัย ขอบคุณที่สละเวลา':'ขออภัย ท่านยังไม่เข้าเกณฑ์ผู้ตอบแบบสอบถามนี้ (อายุ 18 ปีขึ้นไป ใช้รถจักรยานยนต์เป็นผู้ขับขี่อย่างน้อยสัปดาห์ละครั้ง และมีรายได้จากการทำงาน)';
 let sending=false;
 async function send(status,btn){if(sending)return false;sending=true;btn.disabled=true;const old=btn.textContent;btn.textContent='กำลังส่ง…';
- const body=JSON.stringify({status,ref:S.ref,sid:S.sid,order:Object.values(S.order).map(a=>a.join('-')).join('|'),cols:COLS,answers:S.ans});
+ const body=JSON.stringify({status,ref:S.ref,pid:S.pid||'',sid:S.sid,order:Object.values(S.order).map(a=>a.join('-')).join('|'),cols:COLS,answers:S.ans});
  try{await fetch(API_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});return true;}
  catch(e){msg.textContent='ส่งข้อมูลไม่สำเร็จ ตรวจสอบอินเทอร์เน็ตแล้วกดอีกครั้ง (คำตอบยังอยู่ ไม่หาย)';btn.disabled=false;btn.textContent=old;return false;}
  finally{sending=false;}}
